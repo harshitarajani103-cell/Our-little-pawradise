@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Our Little Pawradise</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <!-- HOME: the bedroom -->
@@ -131,11 +131,69 @@
     </nav>
   </main>
 
-  <!-- ROOMS: placeholders for Stages 2-4 -->
+  <!-- ROOMS: kitten (Stage 2), music and game placeholders -->
   <section id="kitten" class="screen" hidden>
-    <h2 tabindex="-1">🐈 Our Virtual Kitten</h2>
-    <p>Our kitten is still on the way. Coming in Stage 2.</p>
-    <button data-target="home">← Back to our room</button>
+    <button class="back" data-target="home">← Back to Bedroom</button>
+    <h2 tabindex="-1">🐈 <span id="kittenName">Our Kitten</span></h2>
+
+    <form id="nameForm" novalidate>
+      <label for="nameInput">Name our kitten</label>
+      <div>
+        <input id="nameInput" maxlength="16" autocomplete="off" placeholder="e.g. Mochi">
+        <button type="submit">Save name</button>
+      </div>
+      <p id="nameError" role="alert"></p>
+    </form>
+
+    <p id="speech" aria-live="polite">Meow! I missed you two. 🐾</p>
+
+    <svg id="pet" viewBox="0 0 400 270" role="img" aria-label="Our kitten on a rug">
+      <ellipse cx="200" cy="225" rx="175" ry="35" fill="#8d5f7d"/>
+      <ellipse cx="200" cy="225" rx="135" ry="24" fill="none" stroke="#D7A5BC" stroke-width="4"/>
+      <g class="cat">
+        <path class="tail" d="M250 205Q325 210 305 145" stroke="#d9c3b5" stroke-width="22" fill="none" stroke-linecap="round"/>
+        <ellipse class="body" cx="215" cy="178" rx="70" ry="48" fill="#ead8c8"/>
+        <g class="pet-head">
+          <path d="M110 122L115 55L156 90ZM184 90L225 55L230 122Z" fill="#ead8c8"/>
+          <path d="M121 100L123 74L143 91ZM197 91L217 74L219 100Z" fill="#D7A5BC"/>
+          <ellipse cx="170" cy="136" rx="65" ry="54" fill="#f3e5d8"/>
+          <g class="open" fill="#211A35">
+            <g class="eyes"><ellipse cx="146" cy="130" rx="9" ry="12"/><ellipse cx="194" cy="130" rx="9" ry="12"/>
+              <circle cx="149" cy="125" r="3" fill="#fff"/><circle cx="197" cy="125" r="3" fill="#fff"/></g>
+          </g>
+          <path class="closed" d="M135 130Q146 141 157 130M183 130Q194 141 205 130" stroke="#211A35" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <ellipse cx="129" cy="150" rx="10" ry="6" fill="#D7A5BC" opacity=".6"/><ellipse cx="211" cy="150" rx="10" ry="6" fill="#D7A5BC" opacity=".6"/>
+          <path d="M164 147H176L170 154Z" fill="#c9788f"/>
+          <path d="M170 154Q162 166 154 157M170 154Q178 166 186 157M126 145L82 138M126 156L86 165M214 145L258 138M214 156L254 165" stroke="#6b4e6e" stroke-width="2.5" fill="none"/>
+        </g>
+        <ellipse cx="185" cy="222" rx="22" ry="12" fill="#f3e5d8"/><ellipse class="paw" cx="245" cy="222" rx="22" ry="12" fill="#f3e5d8"/>
+      </g>
+      <g class="prop bowl">
+        <ellipse cx="90" cy="220" rx="42" ry="10" fill="#E8C78F"/>
+        <path d="M48 220Q55 254 90 254T132 220Q90 236 48 220" fill="#A99BCB"/>
+        <path d="M68 219q8-12 16 0q8-14 17 0q7-9 13 1" fill="#8a5f62"/>
+      </g>
+      <g class="prop yarn">
+        <circle cx="100" cy="220" r="26" fill="#D7A5BC"/>
+        <path d="M78 210Q100 225 124 214M80 230Q105 215 118 238M92 196Q85 220 108 244M122 232Q150 255 185 240" stroke="#8d5f7d" stroke-width="3" fill="none"/>
+      </g>
+      <g class="prop hearts" fill="#D7A5BC" font-size="30"><text x="75" y="90">♥</text><text x="255" y="75">♥</text><text x="162" y="42">♥</text></g>
+      <g class="prop zzz" fill="#E8C78F" font-style="italic"><text x="250" y="110" font-size="22">z</text><text x="275" y="80" font-size="30">z</text><text x="305" y="48" font-size="40">Z</text></g>
+    </svg>
+
+    <div class="stats">
+      <label for="happiness">💗 Happiness</label><meter id="happiness" min="0" max="100"></meter><output id="happinessText"></output>
+      <label for="hunger">🍽️ Hunger</label><meter id="hunger" min="0" max="100"></meter><output id="hungerText"></output>
+      <label for="energy">⚡ Energy</label><meter id="energy" min="0" max="100"></meter><output id="energyText"></output>
+    </div>
+
+    <div class="actions">
+      <button data-action="feed">🍲 Feed</button>
+      <button data-action="pet">🤍 Pet</button>
+      <button data-action="play">🧶 Play</button>
+      <button data-action="sleep" id="sleepButton">🌙 Sleep</button>
+    </div>
+    <p class="note-text">Progress is saved in this browser only.</p>
   </section>
   <section id="music" class="screen" hidden>
     <h2 tabindex="-1">🎧 Our Music Room</h2>
@@ -148,6 +206,6 @@
     <button data-target="home">← Back to our room</button>
   </section>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

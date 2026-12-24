@@ -92,6 +92,69 @@ section.screen { padding-top: 25vh; }
 @keyframes flick   { 80% { transform: rotate(0); } 90% { transform: rotate(-14deg); } }
 @keyframes blink   { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
 
+/* ---------- Kitten room ---------- */
+#kitten.screen { max-width: 520px; padding-top: 16px; }
+#kitten h2 { margin: 8px 0; color: var(--gold); overflow-wrap: anywhere; }
+.back { display: block; margin-left: 0; }
+#nameForm label { color: var(--lavender); }
+#nameForm div { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; }
+input {
+  min-width: 0;
+  min-height: 46px;
+  width: 210px;
+  margin: 5px;
+  padding: 8px 16px;
+  border: 1px solid var(--lavender);
+  border-radius: 30px;
+  background: var(--navy);
+  color: var(--white);
+  font: inherit;
+  font-size: 16px;
+}
+input:focus-visible { outline: 3px solid var(--gold); }
+#nameError { min-height: 1.5em; margin: 0; color: var(--pink); }
+#speech {
+  min-height: 3.4em;
+  margin: 6px 0;
+  padding: 10px 14px;
+  border: 1px solid var(--pink);
+  border-radius: 22px;
+  background: var(--purple);
+}
+#pet { display: block; width: 100%; max-width: 420px; margin: auto; }
+.stats { display: grid; grid-template-columns: auto 1fr 3em; gap: 8px 10px; align-items: center; text-align: left; }
+.stats output { text-align: right; }
+meter { width: 100%; height: 16px; }
+meter::-webkit-meter-bar { background: var(--navy); border: 1px solid var(--lavender); border-radius: 10px; }
+meter::-webkit-meter-optimum-value { background: var(--gold); border-radius: 10px; }
+meter:-moz-meter-optimum::-moz-meter-bar { background: var(--gold); }
+.actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+.actions button { margin: 0; padding: 10px 4px; }
+@media (max-width: 420px) { .actions { grid-template-columns: repeat(2, 1fr); } }
+.note-text { color: var(--lavender); font-size: .85rem; }
+
+/* Kitten reactions: the class on #pet says what is happening */
+.prop, .closed { display: none; }
+.pet-head { transform-box: fill-box; transform-origin: bottom center; transition: transform .5s; }
+#pet.feed .bowl, #pet.play .yarn, #pet.pet .hearts, #pet.sleep .zzz { display: block; }
+#pet.pet .closed, #pet.sleep .closed { display: block; }
+#pet.pet .open, #pet.sleep .open { display: none; }
+#pet.feed .pet-head { animation: munch .6s ease-in-out infinite; }
+#pet.pet .pet-head { transform: rotate(-9deg); }
+#pet.play .pet-head { transform: rotate(-12deg); }
+#pet.play .yarn { transform-box: fill-box; transform-origin: center; animation: roll 1.2s ease-in-out infinite; }
+#pet.play .paw { animation: bat .6s ease-in-out infinite; }
+#pet.sleep .pet-head { transform: translate(14px, 38px) rotate(12deg); }
+#pet.sleep .body { animation-duration: 6s; }
+#pet.sleep .tail { animation: none; }
+.hearts text, .zzz text { animation: floatUp 2s ease-in-out infinite; }
+.hearts text:nth-child(2), .zzz text:nth-child(2) { animation-delay: .3s; }
+.hearts text:nth-child(3), .zzz text:nth-child(3) { animation-delay: .6s; }
+
+@keyframes munch { 50% { transform: translate(-18px, 30px) rotate(-10deg); } }
+@keyframes roll  { 50% { transform: translateX(40px) rotate(200deg); } }
+@keyframes bat   { 50% { transform: translate(-30px, -24px); } }
+
 /* Respect people who turn motion off */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
