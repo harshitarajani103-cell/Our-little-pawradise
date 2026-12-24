@@ -380,3 +380,130 @@ $('showFavs').addEventListener('click', () => { showOnlyFavs = true; renderSongs
 // Leaving the room stops the music
 document.querySelector('#music .back').addEventListener('click', () => { stopPlayer(); renderSongs(); });
 renderSongs();
+
+// ================= STAGE 4: CAT TIC-TAC-TOE =================
+const SCORES_KEY = 'pawradise-scores';
+const ICONS = { cat: '🐱', paw: '🐾' };
+const LINES = [
+  [0, 1, 2], [3, 4, 5], [6, 7, 8],   // rows
+  [0, 3, 6], [1, 4, 7], [2, 5, 8],   // columns
+  [0, 4, 8], [2, 4, 6]               // diagonals
+];
+
+// The winning line of three cells, or null
+const winningLine = board =>
+  LINES.find(([a, b, c]) => board[a] && board[a] === board[b] && board[a] === board[c]) || null;
+
+function loadScores() {
+  const scores = { cat: 0, paw: 0, tie: 0 };
+  try {
+    const saved = JSON.parse(localStorage.getItem(SCORES_KEY)) || {};
+    Object.keys(scores).forEach(key => {
+      if (Number.isInteger(saved[key]) && saved[key] >= 0) scores[key] = saved[key];
+    });
+  } catch (error) { /* nothing saved, or storage is blocked */ }
+  return scores;
+}
+function saveScores() {
+  try { localStorage.setItem(SCORES_KEY, JSON.stringify(scores)); }
+  catch (error) { $('hint').textContent = 'This browser would not save the scores.'; }
+}
+
+let scores = loadScores();
+let board, player, over;
+let starter = 'cat';
+
+const cells = Array.from({ length: 9 }, (_, index) => {
+  const cell = document.createElement('button');
+  cell.type = 'button';
+  cell.className = 'cell';
+  cell.addEventListener('click', () => play(index));
+  $('board').append(cell);
+  return cell;
+});
+
+function showScores() {
+  ['cat', 'paw', 'tie'].forEach(key => { $(key + 'Score').textContent = scores[key]; });
+}
+function showTurn() {
+  $('catCard').classList.toggle('active', !over && player === 'cat');
+  $('pawCard').classList.toggle('active', !over && player === 'paw');
+}
+function labelCell(index) {
+  const owner = board[index] ? ICONS[board[index]] : 'empty';
+  cells[index].setAttribute('aria-label',
+    'Row ' + (Math.floor(index / 3) + 1) + ', column ' + (index % 3 + 1) + ': ' + owner);
+  cells[index].setAttribute('aria-disabled', String(over || !!board[index]));
+}
+
+function newRound() {
+  board = Array(9).fill('');
+  player = starter;
+  over = false;
+  cells.forEach((cell, index) => {
+    cell.textContent = '';
+    cell.classList.remove('win');
+    labelCell(index);
+  });
+  $('party').textContent = '';
+  $('hint').textContent = '';
+  $('turn').textContent = ICONS[player] + "'s turn";
+  showTurn();
+}
+
+function play(index) {
+  if (over) return void ($('hint').textContent = 'This round is over. Tap Restart Round to play again.');
+  if (board[index]) return void ($('hint').textContent = 'That spot is taken. Pick an empty one. 🐾');
+  $('hint').textContent = '';
+  board[index] = player;
+  const icon = document.createElement('span');
+  icon.textContent = ICONS[player];
+  cells[index].append(icon);
+
+  const line = winningLine(board);
+  if (line) {
+    over = true;
+    line.forEach(i => cells[i].classList.add('win'));
+    scores[player]++;
+    $('turn').textContent = player === 'cat' ? 'Meow! You won! 🐱' : 'Paw-some victory! 🐾';
+    celebrate();
+  } else if (board.every(Boolean)) {
+    over = true;
+    scores.tie++;
+    $('turn').textContent = "It's a tie! You're both adorable. ♡";
+  } else {
+    player = player === 'cat' ? 'paw' : 'cat';
+    $('turn').textContent = ICONS[player] + "'s turn";
+  }
+
+  if (over) {
+    starter = starter === 'cat' ? 'paw' : 'cat';   // take turns going first
+    saveScores();
+    showScores();
+  }
+  board.forEach((_, i) => labelCell(i));
+  showTurn();
+}
+
+// Floating hearts and stars (skipped if motion is turned off)
+function celebrate() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (let i = 0; i < 18; i++) {
+    const piece = document.createElement('span');
+    piece.textContent = i % 2 ? '★' : '♥';
+    piece.style.left = Math.random() * 92 + '%';
+    piece.style.fontSize = 16 + Math.random() * 18 + 'px';
+    piece.style.animationDelay = Math.random() * 0.8 + 's';
+    $('party').append(piece);
+  }
+}
+
+$('restart').addEventListener('click', newRound);
+$('resetScores').addEventListener('click', () => {
+  if (!confirm('Reset all scores to zero?')) return;
+  scores = { cat: 0, paw: 0, tie: 0 };
+  saveScores();
+  showScores();
+});
+showScores();
+newRound();

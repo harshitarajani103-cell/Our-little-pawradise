@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Our Little Pawradise</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <!-- HOME: the bedroom -->
@@ -131,7 +131,7 @@
     </nav>
   </main>
 
-  <!-- ROOMS: kitten (Stage 2), music (Stage 3), game placeholder -->
+  <!-- ROOMS: kitten (Stage 2), music (Stage 3), game (Stage 4) -->
   <section id="kitten" class="screen" hidden>
     <button class="back" data-target="home">← Back to Bedroom</button>
     <h2 tabindex="-1">🐈 <span id="kittenName">Our Kitten</span></h2>
@@ -257,11 +257,30 @@
     <p class="note-text">Songs are saved in this browser only.</p>
   </section>
   <section id="game" class="screen" hidden>
+    <button class="back" data-target="home">← Back to Bedroom</button>
     <h2 tabindex="-1">🎮 Cat Tic-Tac-Toe</h2>
-    <p>The game board is being painted. Coming in Stage 4.</p>
-    <button data-target="home">← Back to our room</button>
+
+    <div class="scores">
+      <p id="catCard">🐱 Player 1<output id="catScore">0</output></p>
+      <p>♡ Ties<output id="tieScore">0</output></p>
+      <p id="pawCard">🐾 Player 2<output id="pawScore">0</output></p>
+    </div>
+
+    <p id="turn" role="status"></p>
+
+    <div class="board-wrap">
+      <div id="board" role="group" aria-label="Tic-Tac-Toe board"></div>
+      <div id="party" aria-hidden="true"></div>
+    </div>
+    <p id="hint" aria-live="polite"></p>
+
+    <div class="filters">
+      <button type="button" id="restart">↻ Restart Round</button>
+      <button type="button" id="resetScores">Reset Scores</button>
+    </div>
+    <p class="note-text">Take turns on this device. Scores are saved in this browser only.</p>
   </section>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
