@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Little Pawradise</title>
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <!-- HOME: the bedroom -->
+  <main id="home" class="screen">
+    <header>
+      <h1>Our Little Pawradise 🐈🌙</h1>
+      <p class="tagline">Two hearts, miles apart, one little home.</p>
+      <p>Welcome to our little world, where distance feels a little smaller. ♡</p>
+      <p class="secondary">We haven't shared a place yet, so I made us one. 🌙</p>
+    </header>
+
+    <svg class="room" viewBox="0 0 800 560" role="group" aria-label="Our bedroom at night">
+      <defs>
+        <radialGradient id="glow"><stop offset="0" stop-color="#EAE8F5" stop-opacity=".45"/><stop offset="1" stop-color="#EAE8F5" stop-opacity="0"/></radialGradient>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101525"/><stop offset="1" stop-color="#34305a"/></linearGradient>
+        <clipPath id="pane"><rect x="260" y="80" width="280" height="220" rx="10"/></clipPath>
+      </defs>
+
+      <!-- wall and floor -->
+      <rect width="800" height="560" fill="#211A35"/>
+      <rect y="400" width="800" height="160" fill="#2b2140"/>
+      <path d="M0 400H800M0 450H800M0 505H800" stroke="#1a1430" stroke-width="3" fill="none"/>
+
+      <!-- window, moon, stars -->
+      <g clip-path="url(#pane)">
+        <rect x="260" y="80" width="280" height="220" fill="url(#sky)"/>
+        <circle class="moonlight" cx="465" cy="145" r="75" fill="url(#glow)"/>
+        <circle cx="465" cy="145" r="30" fill="#EAE8F5"/>
+        <circle cx="477" cy="137" r="27" fill="#24244a"/>
+        <g id="stars" fill="#EAE8F5"></g>
+      </g>
+      <rect x="260" y="80" width="280" height="220" rx="10" fill="none" stroke="#A99BCB" stroke-width="10"/>
+      <path d="M400 80V300M260 190H540" stroke="#A99BCB" stroke-width="5"/>
+      <rect x="245" y="300" width="310" height="14" rx="6" fill="#A99BCB"/>
+
+      <!-- curtains -->
+      <rect x="215" y="62" width="370" height="8" rx="4" fill="#E8C78F"/>
+      <path class="curtain left" d="M225 68H300Q285 180 250 225Q285 270 270 345H225Z" fill="#8d6f98"/>
+      <path class="curtain right" d="M575 68H500Q515 180 550 225Q515 270 530 345H575Z" fill="#8d6f98"/>
+
+      <!-- moonlight on the floor -->
+      <path class="moonlight" d="M270 314H530L640 560H160Z" fill="#EAE8F5" opacity=".06"/>
+
+      <!-- fairy lights -->
+      <path d="M0 22Q100 75 200 28T400 28T600 28T800 22" fill="none" stroke="#6c6090" stroke-width="2"/>
+      <g id="lights" fill="#E8C78F"></g>
+
+      <!-- shelf with books and a plant -->
+      <g transform="translate(40 150)">
+        <rect y="70" width="150" height="10" rx="4" fill="#6b4e6e"/>
+        <rect x="12" y="20" width="16" height="50" fill="#D7A5BC"/>
+        <rect x="30" y="10" width="14" height="60" fill="#A99BCB"/>
+        <rect x="46" y="28" width="18" height="42" fill="#E8C78F"/>
+        <path d="M112 45Q80 20 98 6Q116 18 112 45Q112 5 132 4Q142 26 112 45Q138 24 148 38Q136 52 112 45" fill="#6f9a8a"/>
+        <path d="M96 44H128L122 70H102Z" fill="#b8788f"/>
+      </g>
+
+      <!-- bed -->
+      <g>
+        <rect x="20" y="300" width="36" height="180" rx="14" fill="#6b4e6e"/>
+        <rect x="40" y="385" width="250" height="75" rx="18" fill="#EAE8F5"/>
+        <ellipse cx="95" cy="382" rx="48" ry="24" fill="#D7A5BC"/>
+        <ellipse cx="125" cy="392" rx="40" ry="20" fill="#E8C78F"/>
+        <path d="M135 385Q215 365 290 390V465Q200 485 135 462Z" fill="#A99BCB"/>
+        <path d="M160 392L172 466M215 378L225 474" stroke="#8b7cb2" stroke-width="5" fill="none"/>
+        <rect x="45" y="458" width="14" height="28" fill="#4a3557"/>
+        <rect x="268" y="458" width="14" height="28" fill="#4a3557"/>
+      </g>
+
+      <!-- clickable: record player -->
+      <g class="hotspot" data-target="music" role="button" tabindex="0" aria-label="Open the Music Room">
+        <g class="art">
+          <rect x="600" y="270" width="160" height="70" rx="10" fill="#8a5f62"/>
+          <rect x="612" y="340" width="12" height="80" fill="#5c4050"/>
+          <rect x="736" y="340" width="12" height="80" fill="#5c4050"/>
+          <ellipse cx="665" cy="272" rx="55" ry="18" fill="#0d0b18"/>
+          <ellipse class="groove" cx="665" cy="272" rx="36" ry="11" fill="none" stroke="#A99BCB" stroke-dasharray="14 10"/>
+          <ellipse cx="665" cy="272" rx="15" ry="5" fill="#D7A5BC"/>
+          <path d="M740 250L738 268L700 278" stroke="#E8C78F" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="625" cy="315" r="7" fill="#E8C78F"/><circle cx="650" cy="315" r="7" fill="#E8C78F"/>
+          <text class="note" x="715" y="225" fill="#E8C78F" font-size="32">♪</text>
+        </g>
+        <text class="label" x="680" y="200">Music Room</text>
+      </g>
+
+      <!-- clickable: game console -->
+      <g class="hotspot" data-target="game" role="button" tabindex="0" aria-label="Play Cat Tic-Tac-Toe">
+        <g class="art">
+          <rect x="610" y="463" width="150" height="62" rx="30" fill="#A99BCB"/>
+          <rect x="655" y="473" width="60" height="42" rx="6" fill="#101525"/>
+          <path d="M630 482V508M617 495H643" stroke="#211A35" stroke-width="8"/>
+          <circle cx="733" cy="486" r="7" fill="#D7A5BC"/><circle cx="743" cy="503" r="7" fill="#E8C78F"/>
+          <text x="685" y="501" fill="#D7A5BC" font-size="20" text-anchor="middle">♡</text>
+        </g>
+        <text class="label" x="685" y="447">Cat Tic-Tac-Toe</text>
+      </g>
+
+      <!-- rug and clickable: kitten -->
+      <ellipse cx="420" cy="495" rx="140" ry="40" fill="#8d5f7d"/>
+      <ellipse cx="420" cy="495" rx="105" ry="28" fill="none" stroke="#D7A5BC" stroke-width="4"/>
+      <g class="hotspot" data-target="kitten" role="button" tabindex="0" aria-label="Visit our kitten">
+        <g class="art">
+          <path class="tail" d="M470 492Q535 495 520 440" stroke="#d9c3b5" stroke-width="18" fill="none" stroke-linecap="round"/>
+          <ellipse class="body" cx="430" cy="465" rx="58" ry="40" fill="#ead8c8"/>
+          <g class="head">
+            <path d="M346 420L350 370L382 398ZM404 398L436 370L440 420Z" fill="#ead8c8"/>
+            <path d="M354 405L356 383L372 397ZM414 397L430 383L432 405Z" fill="#D7A5BC"/>
+            <ellipse cx="393" cy="430" rx="50" ry="42" fill="#f3e5d8"/>
+            <g class="eyes" fill="#211A35"><ellipse cx="375" cy="427" rx="6" ry="8"/><ellipse cx="411" cy="427" rx="6" ry="8"/></g>
+            <path d="M388 440H398L393 446Z" fill="#c9788f"/>
+            <path d="M393 446Q386 456 380 449M393 446Q400 456 406 449M360 440L325 434M360 448L328 454M426 440L461 434M426 448L458 454" stroke="#6b4e6e" stroke-width="2" fill="none"/>
+          </g>
+          <ellipse cx="405" cy="499" rx="17" ry="9" fill="#f3e5d8"/><ellipse cx="452" cy="499" rx="17" ry="9" fill="#f3e5d8"/>
+        </g>
+        <text class="label" x="420" y="350">Our Kitten</text>
+      </g>
+    </svg>
+
+    <!-- same three places as buttons: easier to tap on phones -->
+    <nav aria-label="Rooms">
+      <button data-target="kitten">🐈 Kitten</button>
+      <button data-target="music">🎧 Music</button>
+      <button data-target="game">🎮 Game</button>
+    </nav>
+  </main>
+
+  <!-- ROOMS: kitten (Stage 2), music and game placeholders -->
+  <section id="kitten" class="screen" hidden>
+    <button class="back" data-target="home">← Back to Bedroom</button>
+    <h2 tabindex="-1">🐈 <span id="kittenName">Our Kitten</span></h2>
+
+    <form id="nameForm" novalidate>
+      <label for="nameInput">Name our kitten</label>
+      <div>
+        <input id="nameInput" maxlength="16" autocomplete="off" placeholder="e.g. Mochi">
+        <button type="submit">Save name</button>
+      </div>
+      <p id="nameError" role="alert"></p>
+    </form>
+
+    <p id="speech" aria-live="polite">Meow! I missed you two. 🐾</p>
+
+    <svg id="pet" viewBox="0 0 400 270" role="img" aria-label="Our kitten on a rug">
+      <ellipse cx="200" cy="225" rx="175" ry="35" fill="#8d5f7d"/>
+      <ellipse cx="200" cy="225" rx="135" ry="24" fill="none" stroke="#D7A5BC" stroke-width="4"/>
+      <g class="cat">
+        <path class="tail" d="M250 205Q325 210 305 145" stroke="#d9c3b5" stroke-width="22" fill="none" stroke-linecap="round"/>
+        <ellipse class="body" cx="215" cy="178" rx="70" ry="48" fill="#ead8c8"/>
+        <g class="pet-head">
+          <path d="M110 122L115 55L156 90ZM184 90L225 55L230 122Z" fill="#ead8c8"/>
+          <path d="M121 100L123 74L143 91ZM197 91L217 74L219 100Z" fill="#D7A5BC"/>
+          <ellipse cx="170" cy="136" rx="65" ry="54" fill="#f3e5d8"/>
+          <g class="open" fill="#211A35">
+            <g class="eyes"><ellipse cx="146" cy="130" rx="9" ry="12"/><ellipse cx="194" cy="130" rx="9" ry="12"/>
+              <circle cx="149" cy="125" r="3" fill="#fff"/><circle cx="197" cy="125" r="3" fill="#fff"/></g>
+          </g>
+          <path class="closed" d="M135 130Q146 141 157 130M183 130Q194 141 205 130" stroke="#211A35" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <ellipse cx="129" cy="150" rx="10" ry="6" fill="#D7A5BC" opacity=".6"/><ellipse cx="211" cy="150" rx="10" ry="6" fill="#D7A5BC" opacity=".6"/>
+          <path d="M164 147H176L170 154Z" fill="#c9788f"/>
+          <path d="M170 154Q162 166 154 157M170 154Q178 166 186 157M126 145L82 138M126 156L86 165M214 145L258 138M214 156L254 165" stroke="#6b4e6e" stroke-width="2.5" fill="none"/>
+        </g>
+        <ellipse cx="185" cy="222" rx="22" ry="12" fill="#f3e5d8"/><ellipse class="paw" cx="245" cy="222" rx="22" ry="12" fill="#f3e5d8"/>
+      </g>
+      <g class="prop bowl">
+        <ellipse cx="90" cy="220" rx="42" ry="10" fill="#E8C78F"/>
+        <path d="M48 220Q55 254 90 254T132 220Q90 236 48 220" fill="#A99BCB"/>
+        <path d="M68 219q8-12 16 0q8-14 17 0q7-9 13 1" fill="#8a5f62"/>
+      </g>
+      <g class="prop yarn">
+        <circle cx="100" cy="220" r="26" fill="#D7A5BC"/>
+        <path d="M78 210Q100 225 124 214M80 230Q105 215 118 238M92 196Q85 220 108 244M122 232Q150 255 185 240" stroke="#8d5f7d" stroke-width="3" fill="none"/>
+      </g>
+      <g class="prop hearts" fill="#D7A5BC" font-size="30"><text x="75" y="90">♥</text><text x="255" y="75">♥</text><text x="162" y="42">♥</text></g>
+      <g class="prop zzz" fill="#E8C78F" font-style="italic"><text x="250" y="110" font-size="22">z</text><text x="275" y="80" font-size="30">z</text><text x="305" y="48" font-size="40">Z</text></g>
+    </svg>
+
+    <div class="stats">
+      <label for="happiness">💗 Happiness</label><meter id="happiness" min="0" max="100"></meter><output id="happinessText"></output>
+      <label for="hunger">🍽️ Hunger</label><meter id="hunger" min="0" max="100"></meter><output id="hungerText"></output>
+      <label for="energy">⚡ Energy</label><meter id="energy" min="0" max="100"></meter><output id="energyText"></output>
+    </div>
+
+    <div class="actions">
+      <button data-action="feed">🍲 Feed</button>
+      <button data-action="pet">🤍 Pet</button>
+      <button data-action="play">🧶 Play</button>
+      <button data-action="sleep" id="sleepButton">🌙 Sleep</button>
+    </div>
+    <p class="note-text">Progress is saved in this browser only.</p>
+  </section>
+  <section id="music" class="screen" hidden>
+    <h2 tabindex="-1">🎧 Our Music Room</h2>
+    <p>The records are being unpacked. Coming in Stage 3.</p>
+    <button data-target="home">← Back to our room</button>
+  </section>
+  <section id="game" class="screen" hidden>
+    <h2 tabindex="-1">🎮 Cat Tic-Tac-Toe</h2>
+    <p>The game board is being painted. Coming in Stage 4.</p>
+    <button data-target="home">← Back to our room</button>
+  </section>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>
