@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Our Little Pawradise</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <!-- HOME: the bedroom -->
@@ -131,7 +131,7 @@
     </nav>
   </main>
 
-  <!-- ROOMS: kitten (Stage 2), music and game placeholders -->
+  <!-- ROOMS: kitten (Stage 2), music (Stage 3), game placeholder -->
   <section id="kitten" class="screen" hidden>
     <button class="back" data-target="home">← Back to Bedroom</button>
     <h2 tabindex="-1">🐈 <span id="kittenName">Our Kitten</span></h2>
@@ -196,9 +196,65 @@
     <p class="note-text">Progress is saved in this browser only.</p>
   </section>
   <section id="music" class="screen" hidden>
+    <button class="back" data-target="home">← Back to Bedroom</button>
     <h2 tabindex="-1">🎧 Our Music Room</h2>
-    <p>The records are being unpacked. Coming in Stage 3.</p>
-    <button data-target="home">← Back to our room</button>
+
+    <svg id="musicScene" viewBox="0 0 400 240" role="img" aria-label="A cozy room with a vinyl record player and a starry window">
+      <rect width="400" height="240" rx="18" fill="#2a1f45"/>
+      <rect y="190" width="400" height="50" fill="#1b1530"/>
+      <!-- window -->
+      <rect x="22" y="28" width="100" height="100" rx="50" fill="#101525" stroke="#A99BCB" stroke-width="6"/>
+      <g fill="#EAE8F5"><circle class="star" cx="50" cy="60" r="2"/><circle class="star" cx="92" cy="50" r="1.5"/><circle class="star" cx="70" cy="90" r="2"/><circle class="star" cx="100" cy="100" r="1.5"/><circle class="star" cx="45" cy="105" r="1.5"/></g>
+      <!-- lamp -->
+      <circle class="moonlight" cx="350" cy="75" r="65" fill="#E8C78F" opacity=".14"/>
+      <path d="M328 90L338 55H362L372 90Z" fill="#E8C78F"/>
+      <path d="M350 90V195M332 196H368" stroke="#A99BCB" stroke-width="5"/>
+      <!-- cushion -->
+      <ellipse cx="55" cy="200" rx="45" ry="20" fill="#D7A5BC"/>
+      <!-- record player -->
+      <rect x="115" y="105" width="180" height="105" rx="14" fill="#8a5f62"/>
+      <path d="M130 210V232M280 210V232" stroke="#5c4050" stroke-width="10"/>
+      <g class="vinyl">
+        <circle cx="188" cy="157" r="46" fill="#0d0b18"/>
+        <circle cx="188" cy="157" r="34" fill="none" stroke="#A99BCB" stroke-dasharray="30 18" opacity=".6"/>
+        <circle cx="188" cy="157" r="16" fill="#D7A5BC"/>
+        <path d="M188 144V152" stroke="#101525" stroke-width="4"/>
+        <circle cx="188" cy="157" r="3" fill="#101525"/>
+      </g>
+      <path class="arm" d="M265 122V165L245 180" stroke="#E8C78F" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <circle cx="265" cy="122" r="9" fill="#E8C78F"/>
+      <g fill="#E8C78F" font-size="28"><text class="note" x="145" y="80">♪</text><text class="note" x="210" y="55">♫</text><text class="note" x="265" y="85">♪</text></g>
+    </svg>
+
+    <div id="player" class="panel" hidden>
+      <h3 id="playerTitle"></h3>
+      <div id="embed"></div>
+      <a id="playerLink" target="_blank" rel="noopener noreferrer">Open the song ↗</a>
+    </div>
+
+    <form id="songForm" class="panel" novalidate>
+      <h3 id="formHeading">Add a song</h3>
+      <label for="songTitle">Song title</label>
+      <input id="songTitle" maxlength="80" autocomplete="off">
+      <label for="songArtist">Artist</label>
+      <input id="songArtist" maxlength="80" autocomplete="off">
+      <label for="songUrl">Spotify or YouTube link</label>
+      <input id="songUrl" type="url" maxlength="300" placeholder="https://..." autocomplete="off">
+      <label for="songNote">Dedication</label>
+      <textarea id="songNote" maxlength="200" rows="3" placeholder="This song reminds me of you. ♡"></textarea>
+      <p id="songError" role="alert"></p>
+      <button type="submit" id="saveSong">Save song</button>
+      <button type="button" id="cancelEdit" hidden>Cancel</button>
+    </form>
+
+    <p id="musicStatus" aria-live="polite"></p>
+    <div class="filters">
+      <button type="button" id="showAll" aria-pressed="true">All songs</button>
+      <button type="button" id="showFavs" aria-pressed="false">♥ Favorites</button>
+    </div>
+    <ul id="songList"></ul>
+    <p id="emptyText"></p>
+    <p class="note-text">Songs are saved in this browser only.</p>
   </section>
   <section id="game" class="screen" hidden>
     <h2 tabindex="-1">🎮 Cat Tic-Tac-Toe</h2>
@@ -206,6 +262,6 @@
     <button data-target="home">← Back to our room</button>
   </section>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

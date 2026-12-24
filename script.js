@@ -185,3 +185,198 @@ if (kitten.asleep) {
   say('Zzz... 🌙');
 }
 setInterval(() => { passTime(); saveKitten(); render(); }, 60000);
+
+// ================= STAGE 3: OUR MUSIC ROOM =================
+const SONGS_KEY = 'pawradise-songs';
+let showOnlyFavs = false;
+let editingId = null;
+let selectedId = null;
+
+// Only real Spotify / YouTube https links are accepted.
+// Returns { url, embed, type } or null.
+function readLink(text) {
+  let url;
+  try { url = new URL(text.trim()); } catch (error) { return null; }
+  if (url.protocol !== 'https:' || url.username || url.password) return null;
+  const host = url.hostname.replace(/^(www|m)\./, '');
+  const parts = url.pathname.split('/').filter(Boolean);
+  const link = { url: url.href, embed: '', type: '' };
+
+  if (host === 'open.spotify.com') {
+    if (/^intl-/.test(parts[0])) parts.shift();
+    const [kind, id] = parts;
+    if (!/^(track|album|playlist|artist|episode|show)$/.test(kind) || !/^[A-Za-z0-9]+$/.test(id || '')) return null;
+    link.embed = 'https://open.spotify.com/embed/' + kind + '/' + id;
+    link.type = 'spotify';
+  } else if (host === 'spotify.link') {
+    if (!parts.length) return null;          // short link: opens, but no embed
+  } else if (['youtube.com', 'music.youtube.com', 'youtu.be'].includes(host)) {
+    let id = '';
+    if (host === 'youtu.be') id = parts[0];
+    else if (parts[0] === 'watch') id = url.searchParams.get('v');
+    else if (['shorts', 'embed', 'live'].includes(parts[0])) id = parts[1];
+    if (/^[A-Za-z0-9_-]{11}$/.test(id || '')) {
+      link.embed = 'https://www.youtube-nocookie.com/embed/' + id;
+      link.type = 'youtube';
+    } else if (!(parts[0] === 'playlist' && url.searchParams.get('list'))) {
+      return null;
+    }
+  } else {
+    return null;
+  }
+  return link;
+}
+
+// ---------- Saving and loading (swap these for Firebase later) ----------
+function loadSongs() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SONGS_KEY));
+    return saved.filter(song =>
+      song && typeof song.id === 'string' && typeof song.title === 'string' &&
+      typeof song.url === 'string' && readLink(song.url));
+  } catch (error) { return []; }
+}
+function saveSongs(message) {
+  try {
+    localStorage.setItem(SONGS_KEY, JSON.stringify(songs));
+    $('musicStatus').textContent = message;
+  } catch (error) {
+    $('musicStatus').textContent = 'This browser would not save. The change will be lost on refresh.';
+  }
+}
+let songs = loadSongs();
+
+// ---------- Showing the cards ----------
+// textContent (never innerHTML) keeps typed text from running as code
+function make(tag, text, className) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+
+function renderSongs() {
+  const list = $('songList');
+  list.textContent = '';
+  const visible = songs.filter(song => !showOnlyFavs || song.favorite);
+  visible.forEach(song => {
+    const card = make('li', '', 'song' + (song.id === selectedId ? ' selected' : ''));
+    card.append(make('h3', '🎵 ' + song.title),
+                make('p', song.artist || 'Unknown artist', 'artist'));
+    if (song.note) card.append(make('p', song.note, 'dedication'));
+
+    const button = (label, action, spoken) => {
+      const b = make('button', label);
+      b.type = 'button';
+      b.setAttribute('aria-label', spoken + ' ' + song.title);
+      b.addEventListener('click', action);
+      card.append(b);
+      return b;
+    };
+    button('▶ Select', () => selectSong(song), 'Select');
+    button(song.favorite ? '♥ Favorite' : '♡ Favorite', () => {
+      song.favorite = !song.favorite;
+      saveSongs(song.favorite ? 'Added to favorites ♥' : 'Removed from favorites');
+      renderSongs();
+    }, 'Favorite').setAttribute('aria-pressed', String(!!song.favorite));
+    button('✎ Edit', () => editSong(song), 'Edit');
+    button('🗑 Delete', () => deleteSong(song), 'Delete');
+    list.append(card);
+  });
+  $('emptyText').textContent = visible.length ? ''
+    : showOnlyFavs ? 'No favorites yet. Tap ♡ on a song you love.'
+                   : 'No songs yet. Add the first one above. ♡';
+  $('showAll').setAttribute('aria-pressed', String(!showOnlyFavs));
+  $('showFavs').setAttribute('aria-pressed', String(showOnlyFavs));
+}
+
+// ---------- Selecting a song (nothing autoplays) ----------
+function stopPlayer() {
+  selectedId = null;
+  $('embed').textContent = '';              // removing the player stops the sound
+  $('player').hidden = true;
+  $('musicScene').classList.remove('playing');
+}
+function selectSong(song) {
+  stopPlayer();
+  selectedId = song.id;
+  const link = readLink(song.url);
+  $('playerTitle').textContent = song.title + (song.artist ? ' · ' + song.artist : '');
+  $('playerLink').href = link.url;
+  if (link.embed) {
+    const frame = document.createElement('iframe');
+    frame.src = link.embed;
+    frame.title = 'Player for ' + song.title;
+    frame.className = link.type;
+    if (link.type === 'spotify') frame.height = 152;
+    frame.allow = 'encrypted-media; fullscreen; picture-in-picture';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    $('embed').append(frame);
+  }
+  $('player').hidden = false;
+  $('musicScene').classList.add('playing');
+  renderSongs();
+  $('musicScene').scrollIntoView({ block: 'start' });
+}
+
+// ---------- Add, edit, delete ----------
+function resetForm() {
+  editingId = null;
+  $('songForm').reset();
+  $('songError').textContent = '';
+  $('formHeading').textContent = 'Add a song';
+  $('saveSong').textContent = 'Save song';
+  $('cancelEdit').hidden = true;
+}
+function editSong(song) {
+  resetForm();
+  editingId = song.id;
+  $('songTitle').value = song.title;
+  $('songArtist').value = song.artist || '';
+  $('songUrl').value = song.url;
+  $('songNote').value = song.note || '';
+  $('formHeading').textContent = 'Edit song';
+  $('saveSong').textContent = 'Save changes';
+  $('cancelEdit').hidden = false;
+  $('songTitle').focus();
+}
+function deleteSong(song) {
+  if (!confirm('Delete "' + song.title + '" from our collection?')) return;
+  songs = songs.filter(item => item.id !== song.id);
+  if (song.id === selectedId) stopPlayer();
+  if (song.id === editingId) resetForm();
+  saveSongs('Song deleted.');
+  renderSongs();
+}
+
+$('songForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const title = $('songTitle').value.trim();
+  const link = readLink($('songUrl').value);
+  if (!title) return void ($('songError').textContent = 'Please add a song title.');
+  if (!link) return void ($('songError').textContent =
+    'Please paste a full Spotify or YouTube link that starts with https://');
+
+  const details = { title, url: link.url,
+                    artist: $('songArtist').value.trim(),
+                    note: $('songNote').value.trim() };
+  const existing = songs.find(song => song.id === editingId);
+  if (existing) {
+    Object.assign(existing, details);
+    if (existing.id === selectedId) stopPlayer();
+  } else {
+    songs.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2),
+                    favorite: false, ...details });
+  }
+  showOnlyFavs = false;                    // so the saved song is visible
+  resetForm();
+  saveSongs('Saved to our collection ♡');
+  renderSongs();
+});
+
+$('cancelEdit').addEventListener('click', resetForm);
+$('showAll').addEventListener('click', () => { showOnlyFavs = false; renderSongs(); });
+$('showFavs').addEventListener('click', () => { showOnlyFavs = true; renderSongs(); });
+// Leaving the room stops the music
+document.querySelector('#music .back').addEventListener('click', () => { stopPlayer(); renderSongs(); });
+renderSongs();
